@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Windows Style Intro</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    /* شاشة التحميل */
+    #loading {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+      z-index: 9999;
+      flex-direction: column;
+    }
+
+    .spinner {
+      border: 8px solid #333;
+      border-top: 8px solid #00aaff;
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* شاشة الترحيب */
+    #welcome {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+      font-size: 4em;
+      opacity: 0;
+      z-index: 9998;
+      animation: fadeInOut 4s ease-in-out forwards;
+      animation-delay: 3s; /* بعد التحميل */
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+
+    /* المحتوى الأساسي */
+    #content {
+      display: none;
+      text-align: center;
+      margin-top: 50px;
+      font-size: 2em;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>
+
+  <div id="welcome">Welcome</div>
+
+<script>
+  // بعد 3 ثواني يختفي التحميل ويظهر الترحيب
+  setTimeout(() => {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('welcome').style.opacity = '1';
+  }, 3000);
+
+  // بعد 7 ثواني يروح مباشرة للصفحة المطلوبة
+  setTimeout(() => {
+    window.location.href = "/on-logen.html"; // غيّر الرابط حسب الصفحة اللي عايزها
+  }, 7000);
+</script>
+</body>
+</html>
